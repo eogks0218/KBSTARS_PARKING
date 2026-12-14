@@ -1,58 +1,367 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KB손해보험 스타즈 배구단 주차안내</title>
+
 <style>
-:root{--yellow:#ffc400;--black:#171717;--gray:#e5e5e5}
-*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#171717;font-family:Arial,"Malgun Gothic",sans-serif}
-header{background:var(--yellow);padding:15px 16px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
-header img{width:64px;height:58px;object-fit:contain;position:absolute;right:12px}
-h1{font-size:clamp(19px,4vw,27px);margin:0;text-align:center;font-weight:900;padding-right:62px}
-main{max-width:900px;margin:18px auto;padding:0 12px 32px}
-.notice{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:14px;border-left:5px solid var(--yellow)}
-.notice strong{display:block;font-size:18px;margin-bottom:4px}.notice p{margin:0;color:#555;font-size:14px;line-height:1.5}
-h2{font-size:18px;margin:18px 2px 10px}
-.map-wrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #00000012}
-.map-wrap>img{display:block;width:100%;height:auto}
-.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:20px;background:#ffc400;color:#111;font-weight:900;padding:5px 9px;font-size:13px;box-shadow:0 1px 5px #0005;cursor:pointer;white-space:nowrap}
-.pin:focus,.pin:hover{outline:3px solid #111}
-.p1{left:61%;top:15%}.p2{left:87%;top:45%}.p3{left:13%;top:8%}.p4{left:15%;top:54%}.p5{left:27%;top:91%}.p6{left:39%;top:98%}
-.list{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-.list th,.list td{border:1px solid #ddd;padding:12px 9px;text-align:center;font-size:14px}
-.list th{background:#fff1b8}.list td:first-child{font-weight:800;white-space:nowrap}.list td:nth-child(2){text-align:left}
-.go{display:inline-block;background:#171717;color:#fff;text-decoration:none;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:bold;white-space:nowrap}
-.go:hover{background:#444}.foot{text-align:center;color:#666;font-size:12px;margin:18px 0}
-@media(max-width:520px){.pin{font-size:10px;padding:4px 6px}.list th,.list td{padding:9px 5px;font-size:12px}.go{padding:7px 6px;font-size:11px}header img{width:48px;height:46px}}
-</style></head>
+:root {
+  --yellow: #ffc400;
+  --black: #171717;
+  --gray: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #171717;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+header {
+  background: var(--yellow);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+header img {
+  width: 64px;
+  height: 58px;
+  object-fit: contain;
+  position: absolute;
+  right: 12px;
+}
+
+h1 {
+  font-size: clamp(19px, 4vw, 27px);
+  margin: 0;
+  text-align: center;
+  font-weight: 900;
+  padding-right: 62px;
+}
+
+main {
+  max-width: 900px;
+  margin: 18px auto;
+  padding: 0 12px 32px;
+}
+
+.notice {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-left: 5px solid var(--yellow);
+}
+
+.notice strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.notice p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 18px 2px 10px;
+}
+
+.map-wrap {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px #00000012;
+}
+
+.map-wrap > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 20px;
+  background: #ffc400;
+  color: #111;
+  font-weight: 900;
+  padding: 5px 9px;
+  font-size: 13px;
+  box-shadow: 0 1px 5px #0005;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pin:focus,
+.pin:hover {
+  outline: 3px solid #111;
+}
+
+/* 지도 내 주차장 위치 */
+.p1 { left: 61%; top: 15%; }
+.p2 { left: 87%; top: 45%; }
+.p3 { left: 13%; top: 8%; }
+.p4 { left: 15%; top: 54%; }
+.p5 { left: 27%; top: 91%; }
+.p6 { left: 39%; top: 98%; }
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.list th,
+.list td {
+  border: 1px solid #ddd;
+  padding: 12px 9px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.list th {
+  background: #fff1b8;
+}
+
+.list td:first-child {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.list td:nth-child(2) {
+  text-align: left;
+}
+
+.go {
+  display: inline-block;
+  background: #171717;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.go:hover {
+  background: #444;
+}
+
+.foot {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+@media (max-width: 520px) {
+  .pin {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+
+  .list th,
+  .list td {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+
+  .go {
+    padding: 7px 6px;
+    font-size: 11px;
+  }
+
+  header img {
+    width: 48px;
+    height: 46px;
+  }
+}
+</style>
+</head>
+
 <body>
-<header><h1>KB손해보험 스타즈 배구단 주차안내</h1><img src="kb-stars-logo.png" alt="KB STARS 로고"></header>
+
+<header>
+  <h1>KB손해보험 스타즈 배구단 주차안내</h1>
+  <img src="kb-stars-logo.png" alt="KB STARS 로고">
+</header>
+
 <main>
-<section class="notice"><strong>주차장 위치 안내</strong><p>지도 또는 아래 목록에서 주차장을 선택하면 지도 검색으로 연결됩니다. 실제 주차 가능 여부와 주차 허용 구역을 확인한 후 이용해 주세요.</p></section>
+
+<section class="notice">
+  <strong>주차장 위치 안내</strong>
+  <p>
+    지도 또는 아래 목록에서 주차장을 선택하면 지도 검색으로 연결됩니다.
+    실제 주차 가능 여부와 주차 허용 구역을 확인한 후 이용해 주세요.
+  </p>
+</section>
+
 <h2>주차장 위치</h2>
+
 <div class="map-wrap">
-<img src="parking-map.png" alt="경기장 주변 주차장 안내 지도">
-<button class="pin p1" onclick="go('이충문화체육센터 평택')">① 860면</button>
-<button class="pin p2" onclick="go('국제대학교 평택')">② 500면</button>
-<button class="pin p3" onclick="go('송탄보건소 평택')">③ 60면</button>
-<button class="pin p4" onclick="go('이충초등학교 평택')">④ 30면</button>
-<button class="pin p5" onclick="go('이충중학교 평택')">⑤ 45면</button>
-<button class="pin p6" onclick="go('반지초등학교 평택')">⑥ 45면</button>
+
+  <img src="parking-map.png" alt="경기장 주변 주차장 안내 지도">
+
+  <button class="pin p1" onclick="go('이충문화체육센터 평택')">
+    ① 860면
+  </button>
+
+  <button class="pin p2" onclick="go('국제대학교 평택')">
+    ② 500면
+  </button>
+
+  <button class="pin p3" onclick="go('송탄보건소 평택')">
+    ③ 60면
+  </button>
+
+  <button class="pin p4" onclick="go('이충초등학교 평택')">
+    ④ 30면
+  </button>
+
+  <button class="pin p5" onclick="go('이충중학교 평택')">
+    ⑤ 45면
+  </button>
+
+  <button class="pin p6" onclick="go('반지초등학교 평택')">
+    ⑥ 45면
+  </button>
 
 </div>
+
 <h2>주차장 목록</h2>
-<table class="list"><thead><tr><th>구역</th><th>주차장</th><th>주차면수</th><th>길찾기</th></tr></thead><tbody>
-<tr><td>①구역</td><td>이충문화체육센터</td><td>860면</td><td><a class="go" href="#" onclick="go('이충문화체육센터 평택');return false">위치 찾기</a></td></tr>
-<tr><td>②구역</td><td>국제대학교</td><td>500면</td><td><a class="go" href="#" onclick="go('국제대학교 평택');return false">위치 찾기</a></td></tr>
-<tr><td>도로</td><td>이면도로</td><td>90면</td><td>별도 위치 안내 없음</td></tr>
-<tr><td>③구역</td><td>송탄보건소</td><td>60면</td><td><a class="go" href="#" onclick="go('송탄보건소 평택');return false">위치 찾기</a></td></tr>
-<tr><td>④구역</td><td>이충초등학교</td><td>30면</td><td><a class="go" href="#" onclick="go('이충초등학교 평택');return false">위치 찾기</a></td></tr>
-<tr><td>⑤구역</td><td>이충중학교</td><td>45면</td><td><a class="go" href="#" onclick="go('이충중학교 평택');return false">위치 찾기</a></td></tr>
-<tr><td>⑥구역</td><td>반지초등학교</td><td>45면</td><td><a class="go" href="#" onclick="go('반지초등학교 평택');return false">위치 찾기</a></td></tr>
-</tbody></table>
-<p class="foot">※ 주차면수는 제공된 주차안내 자료 기준입니다. 주차 가능 여부 및 실제 주차 허용 구역을 현장 안내에 따라 확인해 주세요.<br>KB손해보험 스타즈 배구단</p>
+
+<table class="list">
+
+<thead>
+<tr>
+  <th>구역</th>
+  <th>주차장</th>
+  <th>주차면수</th>
+  <th>길찾기</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+  <td>①구역</td>
+  <td>이충문화체육센터</td>
+  <td>860면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('이충문화체육센터 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>②구역</td>
+  <td>국제대학교</td>
+  <td>500면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('국제대학교 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>도로</td>
+  <td>이면도로</td>
+  <td>90면</td>
+  <td>별도 위치 안내 없음</td>
+</tr>
+
+<tr>
+  <td>③구역</td>
+  <td>송탄보건소</td>
+  <td>60면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('송탄보건소 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>④구역</td>
+  <td>이충초등학교</td>
+  <td>30면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('이충초등학교 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>⑤구역</td>
+  <td>이충중학교</td>
+  <td>45면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('이충중학교 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>⑥구역</td>
+  <td>반지초등학교</td>
+  <td>45면</td>
+  <td>
+    <a class="go" href="#"
+       onclick="go('반지초등학교 평택'); return false">
+       위치 찾기
+    </a>
+  </td>
+</tr>
+
+</tbody>
+</table>
+
+<p class="foot">
+  ※ 주차면수는 제공된 주차안내 자료 기준입니다.
+  주차 가능 여부 및 실제 주차 허용 구역을 현장 안내에 따라 확인해 주세요.
+  <br>
+  KB손해보험 스타즈 배구단
+</p>
+
 </main>
+
 <script>
-function go(q){const url='https://map.naver.com/p/search/'+encodeURIComponent(q);window.open(url,'_blank','noopener');}
+function go(q) {
+  const url = 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+  window.open(url, '_blank', 'noopener');
+}
 </script>
-</body></html>
+
+</body>
+</html>
